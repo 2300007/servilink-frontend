@@ -1,0 +1,202 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-header);
+}
+
+.bar {
+  height: var(--topnav-height);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.logo {
+  height: 40px;
+  width: auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  flex: 1;
+}
+
+.navLink {
+  color: var(--color-ink);
+  font-weight: var(--fw-semibold);
+  transition: color var(--duration-fast) var(--easing-out);
+}
+
+.navLink:hover {
+  color: var(--color-teal-500);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-inline-start: auto;
+}
+
+.loginLink {
+  padding-inline: var(--space-5);
+  color: var(--color-primary);
+  font-size: 16px;
+  font-weight: var(--fw-semibold);
+}
+
+.registerBtn {
+  min-width: 124px;
+}
+
+.iconBtn {
+  display: inline-grid;
+  place-items: center;
+  width: var(--min-touch);
+  height: var(--min-touch);
+  margin-inline-start: var(--space-8);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.menuBtn {
+  display: none;
+  color: var(--color-primary);
+  border-color: transparent;
+  box-shadow: var(--shadow-e0);
+}
+
+/* ---------- Mobile (< 768) ---------- */
+@media (max-width: 767px) {
+  .bar {
+    height: 56px;
+    gap: var(--space-3);
+  }
+
+  .logo {
+    height: 32px;
+  }
+
+  .nav,
+  .loginLink,
+  .registerBtn {
+    display: none;
+  }
+
+  /* Shield + menu sit at the inline end, menu outermost */
+  .actions {
+    gap: var(--space-3);
+  }
+
+  .iconBtn {
+    margin-inline-start: 0;
+    width: 40px;
+    height: 40px;
+  }
+
+  .menuBtn {
+    display: inline-grid;
+  }
+
+  .minimal {
+    display: none;
+  }
+}
+
+/* ---------- Side drawer (M Sheet - القائمة (زائر)) ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(10, 53, 64, 0.85);
+  animation: fade 200ms ease-out;
+}
+
+.drawer {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: min(310px, 85vw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  background: var(--color-white);
+  border-start-end-radius: var(--radius-modal);
+  border-end-end-radius: var(--radius-modal);
+  box-shadow: var(--shadow-e3);
+  animation: slide 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.drawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawerHead .iconBtn {
+  border-color: transparent;
+  box-shadow: var(--shadow-e0);
+  color: var(--color-ink);
+}
+
+.drawerNav {
+  display: grid;
+  padding-block-end: var(--space-4);
+  border-block-end: 1px solid var(--color-line);
+}
+
+.drawerLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+  color: var(--color-ink);
+  font-size: 16px;
+}
+
+.drawerLink svg {
+  color: var(--color-primary);
+}
+
+.drawerActions {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.copy {
+  margin-block-start: auto;
+  color: var(--color-muted);
+  font-size: var(--fs-caption);
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes slide {
+  from { transform: translateX(100%); }
+}
+
+[dir='ltr'] .drawer {
+  animation-name: slide-ltr;
+}
+
+@keyframes slide-ltr {
+  from { transform: translateX(-100%); }
+}

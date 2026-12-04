@@ -1,0 +1,13 @@
+.card {
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.ref {
+  color: var(--color-muted);
+  font-size: var(--fs-caption);
+}

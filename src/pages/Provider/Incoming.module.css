@@ -1,0 +1,49 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.count {
+  font-size: var(--fs-card-title);
+  font-weight: var(--fw-semibold);
+}
+
+.historyLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* Quick accept / decline only on mobile cards (M41); desktop responds from the details page (13). */
+.quick {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .count {
+    font-size: 14px;
+    font-weight: var(--fw-regular);
+    color: var(--color-muted);
+  }
+
+  .historyLink {
+    font-size: 13px;
+  }
+
+  .quick {
+    order: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    width: 100%;
+  }
+}

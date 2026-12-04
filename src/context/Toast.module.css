@@ -1,0 +1,41 @@
+.region {
+  position: fixed;
+  inset-block-end: var(--space-6);
+  inset-inline: 0;
+  z-index: 60;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-teal-900);
+  color: var(--color-white);
+  font-weight: var(--fw-semibold);
+  box-shadow: var(--shadow-e3);
+  animation: rise var(--duration-fast) var(--easing-out);
+}
+
+.success svg {
+  color: #7fd3a1;
+}
+
+.danger {
+  background: var(--color-danger);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (max-width: 767px) {
+  .region {
+    inset-block-end: calc(104px + env(safe-area-inset-bottom));
+  }
+}

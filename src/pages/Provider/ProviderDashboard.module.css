@@ -1,0 +1,160 @@
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--color-orange-500);
+  border-radius: var(--radius-modal);
+  background: var(--color-progress-tint);
+}
+
+.bannerIcon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-input);
+  background: var(--gradient-cta);
+  color: var(--color-ink);
+}
+
+.bannerText {
+  flex: 1;
+  display: grid;
+  gap: var(--space-1);
+  font-size: 14px;
+  color: var(--color-ink);
+}
+
+.bannerTitle {
+  font-size: var(--fs-card-title);
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.progress {
+  display: block;
+  width: min(440px, 100%);
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gradient-cta);
+}
+
+.progressText {
+  font-size: var(--fs-caption);
+  color: var(--color-muted);
+}
+
+.bannerCta {
+  flex: none;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.main,
+.side {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.schedule {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--color-ink);
+}
+
+.slotTime {
+  flex: none;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-input);
+  background: var(--gradient-primary);
+  color: var(--color-white);
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+}
+
+.slotText {
+  min-width: 0;
+  font-size: 14px;
+}
+
+.innerEmpty {
+  padding-block: var(--space-5);
+}
+
+@media (max-width: 1100px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1023px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .preview {
+    display: none;
+  }
+
+  .stats {
+    gap: var(--space-3);
+  }
+
+  .banner {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    padding: var(--space-4);
+  }
+
+  .bannerCta {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  /* M40: cards sit directly on the page */
+  .flatMobile {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+}

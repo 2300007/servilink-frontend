@@ -1,0 +1,43 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+/* «محادثات حديثة» is a mobile-home block (M20); desktop reaches chats from the nav */
+.chats {
+  display: none;
+}
+
+.chatsTitle {
+  margin-block-end: var(--space-4);
+}
+
+@media (max-width: 1023px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .stats {
+    gap: var(--space-3);
+  }
+
+  /* M20: full-width search CTA under the greeting */
+  .cta {
+    width: 100%;
+  }
+
+  .chats {
+    display: block;
+  }
+
+  /* M20: request cards sit directly on the page */
+  .flatMobile {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+}

@@ -1,0 +1,169 @@
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ---------- Brand panel (desktop: inline-end half) ---------- */
+.brand {
+  order: 2;
+  display: flex;
+  align-items: center;
+  padding: var(--space-8);
+  background: var(--gradient-dark-panel);
+  color: var(--color-white);
+}
+
+.brandInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.logoTile {
+  display: inline-flex;
+  padding: var(--space-3);
+  border-radius: var(--radius-button);
+  background: rgba(8, 46, 56, 0.6);
+}
+
+.logoTile img {
+  height: 32px;
+  width: auto;
+}
+
+.brandTitle {
+  margin-block-start: var(--space-7);
+  font-size: 40px;
+  line-height: 1.3;
+  color: var(--color-white);
+}
+
+.brandText {
+  margin-block-start: var(--space-5);
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.points {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.points li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-body);
+}
+
+.mobileBar,
+.mobileOnly,
+.handle {
+  display: none;
+}
+
+/* ---------- Form side ---------- */
+.formSide {
+  order: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--space-7) var(--space-5);
+}
+
+.formInner {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* ======================================================================
+   Mobile (< 768): M03 Login
+   ====================================================================== */
+@media (max-width: 767px) {
+  .page {
+    display: flex;
+    flex-direction: column;
+    background: var(--gradient-primary);
+  }
+
+  .brand {
+    order: 0;
+    display: block;
+    padding: var(--space-5) var(--space-5) calc(var(--space-6) + var(--space-5));
+    background: transparent;
+  }
+
+  .mobileBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .backBtn {
+    display: inline-grid;
+    place-items: center;
+    width: var(--min-touch);
+    height: var(--min-touch);
+    border: 0;
+    border-radius: var(--radius-button);
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--color-white);
+    cursor: pointer;
+  }
+
+  .logoMobile img {
+    height: 28px;
+    width: auto;
+  }
+
+  .logoTile,
+  .points,
+  .desktopOnly {
+    display: none;
+  }
+
+  .mobileOnly {
+    display: inline;
+  }
+
+  .brandTitle {
+    margin-block-start: var(--space-6);
+    font-size: var(--fs-page-title);
+  }
+
+  .brandText {
+    margin-block-start: var(--space-1);
+    font-size: var(--fs-body);
+  }
+
+  .formSide {
+    flex: 1;
+    display: block;
+    position: relative;
+    margin-block-start: calc(-1 * var(--space-5));
+    padding: var(--space-7) var(--space-5) var(--space-6);
+    border-start-start-radius: 32px;
+    border-start-end-radius: 32px;
+    background: var(--gradient-page);
+  }
+
+  .handle {
+    display: block;
+    position: absolute;
+    top: var(--space-3);
+    inset-inline: 0;
+    width: 40px;
+    height: 4px;
+    margin-inline: auto;
+    border-radius: var(--radius-pill);
+    background: var(--color-line);
+  }
+
+  .formInner {
+    max-width: none;
+  }
+}

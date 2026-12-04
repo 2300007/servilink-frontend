@@ -1,0 +1,37 @@
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--min-touch);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.box {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--color-muted);
+  border-radius: 6px;
+  background: var(--color-white);
+  color: transparent;
+  transition: background var(--duration-fast) var(--easing-out);
+}
+
+.input:checked + .box {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.input:focus-visible + .box {
+  box-shadow: var(--focus-ring);
+}

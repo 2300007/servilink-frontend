@@ -1,0 +1,104 @@
+/*
+ * ServiLink design tokens (Design System v2).
+ * Source: 02 - Developer Handoff/Design Tokens/ServiLink_Design_Tokens.json (+ .md).
+ * Do not invent values here: change the handoff first, then mirror it.
+ */
+:root {
+  /* Colour */
+  --color-teal-900: #0a3540;
+  --color-teal-700: #0f4c5c; /* primary: headings, nav, own chat bubble */
+  --color-teal-500: #14788a; /* links, focus ring, gradient start */
+  --color-teal-50: #e8f2f4;  /* icon wells, selected rows */
+  --color-orange-500: #f28c28; /* the single conversion CTA per view, never status */
+  --color-ink: #29262d;
+  --color-muted: #6b6570;
+  --color-muted-2: #99929a; /* placeholders and disabled only */
+  --color-line: #e6e0da;
+  --color-surface: rgba(255, 255, 255, 0.88);
+  --color-success: #246b44;
+  --color-success-tint: #e3f1e8;
+  --color-danger: #b3261e;
+  --color-danger-tint: #fbe4e1;
+  --color-info: #465b74;
+  --color-info-tint: #e1e9f1;
+  --color-progress: #8a4b0f;
+  --color-progress-tint: #fdebd6;
+  --color-cta-text: #3a2200;
+  --color-white: #ffffff;
+
+  /* Semantic aliases */
+  --color-primary: var(--color-teal-700);
+  --color-secondary: var(--color-orange-500);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #14788a, #0b3f4d);
+  --gradient-cta: linear-gradient(135deg, #ffab55, #ec700c);
+  --gradient-page: linear-gradient(135deg, #e3f1f4, #f6eee4);
+  --gradient-dark-panel: linear-gradient(135deg, #126272, #082e38);
+  --gradient-verified: linear-gradient(135deg, #ffd54a, #f0a500);
+
+  /* Glass surfaces */
+  --glass-bg: rgba(255, 255, 255, 0.5);
+  --glass-blur: blur(24px); /* top bar, sidebar and modals only */
+  --glass-inner-bg: rgba(255, 255, 255, 0.35);
+  --glass-inner-border: 1px solid rgba(255, 255, 255, 0.7);
+  --modal-bg: rgba(255, 255, 255, 0.82);
+  --modal-blur: blur(30px);
+
+  /* Typography: Cairo for all Arabic UI; Inter for the wordmark and numbers */
+  --font-arabic: 'Cairo', system-ui, sans-serif;
+  --font-latin: 'Inter', system-ui, sans-serif;
+  --font-body: var(--font-arabic);
+
+  --fs-display: 44px;    --lh-display: 1.25;
+  --fs-page-title: 32px; --lh-page-title: 1.3;
+  --fs-section: 22px;    --lh-section: 1.4;
+  --fs-card-title: 18px; --lh-card-title: 1.5;
+  --fs-body: 14px;       --lh-body: 1.6; /* 16/1.7 is an open decision, not applied */
+  --fs-caption: 12px;    --lh-caption: 1.5;
+  --fs-kpi: 32px;        --lh-kpi: 1.1;
+
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Spacing (4-based) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Radius */
+  --radius-chip-small: 8px;
+  --radius-input: 12px;
+  --radius-button: 12px;
+  --radius-card: 16px;
+  --radius-modal: 24px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-e0: 0 1px 2px rgba(15, 76, 92, 0.08), 0 2px 8px rgba(15, 76, 92, 0.1);
+  --shadow-header: 0 1px 2px rgba(15, 76, 92, 0.06), 0 2px 8px rgba(15, 76, 92, 0.04);
+  --shadow-e1: 0 1px 3px rgba(15, 76, 92, 0.06), 0 8px 24px rgba(15, 76, 92, 0.08);
+  --shadow-e2: 0 12px 32px -8px rgba(10, 53, 64, 0.18);
+  --shadow-e3: 0 24px 48px -8px rgba(10, 53, 64, 0.22);
+  --shadow-btn-primary: 0 1px 2px rgba(15, 76, 92, 0.14), 0 4px 12px rgba(15, 76, 92, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --shadow-btn-cta: 0 1px 2px rgba(242, 140, 40, 0.14), 0 4px 12px rgba(242, 140, 40, 0.22);
+  --focus-ring: 0 0 0 3px rgba(20, 120, 138, 0.4);
+
+  /* Layout */
+  --container-width: 1200px;
+  --container-margin: 120px; /* at 1440 */
+  --topnav-height: 72px;
+  --min-touch: 44px;
+
+  /* Motion (DRAFT spec, pending approval) */
+  --duration-fast: 150ms;
+  --easing-out: ease-out;
+}

@@ -1,0 +1,7 @@
+/* 1200px centred container; 24px fluid margins below 1280 (draft responsive rules) */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-width) + 2 * var(--space-5));
+  margin-inline: auto;
+  padding-inline: var(--space-5);
+}

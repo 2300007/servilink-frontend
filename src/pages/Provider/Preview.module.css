@@ -1,0 +1,29 @@
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.banner p {
+  flex: 1;
+}
+
+.back {
+  flex: none;
+}
+
+@media (max-width: 767px) {
+  .banner {
+    flex-wrap: wrap;
+    padding: var(--space-4);
+    font-size: 14px;
+  }
+
+  .back {
+    width: 100%;
+  }
+}

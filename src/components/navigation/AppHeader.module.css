@@ -1,0 +1,105 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-header);
+}
+
+.bar {
+  height: var(--topnav-height);
+  display: flex;
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.brand {
+  display: flex;
+  flex: none;
+}
+
+.logo {
+  height: 40px;
+  width: auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+}
+
+.navLink {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-button);
+  color: var(--color-ink);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--easing-out), background var(--duration-fast) var(--easing-out);
+}
+
+.navLink:hover {
+  color: var(--color-teal-500);
+}
+
+.active,
+.active:hover {
+  background: var(--gradient-primary);
+  color: var(--color-white);
+  box-shadow: var(--shadow-btn-primary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-inline-start: auto;
+}
+
+.mobileOnly {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .bar {
+    gap: var(--space-4);
+  }
+
+  .navLink {
+    padding-inline: var(--space-2);
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 767px) {
+  .bar {
+    height: 64px;
+  }
+
+  .logo {
+    height: 34px;
+  }
+
+  .nav,
+  .desktopOnly {
+    display: none;
+  }
+
+  .mobileOnly {
+    display: inline;
+  }
+
+  .hideMobile {
+    display: none;
+  }
+
+  /* M20: avatar at the inline end, bell outermost */
+  .actions {
+    flex-direction: row-reverse;
+    gap: var(--space-2);
+  }
+}

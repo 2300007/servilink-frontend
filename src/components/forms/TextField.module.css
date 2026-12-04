@@ -1,0 +1,138 @@
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: 13px;
+  font-weight: var(--fw-semibold);
+  color: var(--color-ink);
+}
+
+.required {
+  color: var(--color-danger);
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--field-height, 44px);
+  padding-inline: var(--space-4);
+  border: var(--glass-inner-border);
+  border-radius: var(--radius-input);
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: var(--shadow-e0);
+  transition: border-color var(--duration-fast) var(--easing-out), box-shadow var(--duration-fast) var(--easing-out);
+}
+
+.control:hover {
+  border-color: var(--color-line);
+}
+
+.control:focus-within {
+  border: 1.5px solid var(--color-teal-500);
+  box-shadow: var(--focus-ring);
+}
+
+.invalid,
+.invalid:hover,
+.invalid:focus-within {
+  border: 1.5px solid var(--color-danger);
+  background: rgba(251, 228, 225, 0.4);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-size: var(--fs-body);
+  color: var(--color-ink);
+}
+
+.input:focus-visible {
+  box-shadow: none;
+}
+
+.input::placeholder {
+  color: var(--color-muted-2);
+}
+
+/* Emails, phones and passwords are typed left-to-right but stay right-aligned in RTL */
+.input[type='email'],
+.input[type='tel'],
+.input[type='password'],
+.input[dir='ltr'] {
+  direction: ltr;
+  text-align: end;
+}
+
+[dir='ltr'] .input[type='email'],
+[dir='ltr'] .input[type='tel'],
+[dir='ltr'] .input[type='password'],
+[dir='ltr'] .input[dir='ltr'] {
+  text-align: start;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-caption);
+  color: var(--color-muted);
+}
+
+.error {
+  font-weight: var(--fw-semibold);
+  color: var(--color-danger);
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.fieldset > .label {
+  padding: 0;
+  margin-block-end: var(--space-2);
+}
+
+.multiline {
+  height: auto;
+  align-items: flex-start;
+  padding-block: var(--space-3);
+}
+
+.multiline .input {
+  min-height: 72px;
+  resize: vertical;
+  line-height: var(--lh-body);
+}
+
+/* Native <select> styled like the other fields */
+.select {
+  appearance: none;
+  cursor: pointer;
+  padding-inline-end: var(--space-6);
+}
+
+.select:invalid,
+.placeholder {
+  color: var(--color-muted-2);
+}
+
+.select option {
+  color: var(--color-ink);
+}
+
+.chevron {
+  flex: none;
+  margin-inline-start: calc(-1 * var(--space-6));
+  color: var(--color-muted);
+  pointer-events: none;
+}

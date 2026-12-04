@@ -1,0 +1,25 @@
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-input);
+}
+
+.icon {
+  flex: none;
+}
+
+.title {
+  font-weight: var(--fw-semibold);
+}
+
+.text {
+  margin-block-start: var(--space-1);
+  font-size: var(--fs-caption);
+  color: var(--color-ink);
+}
+
+.success { background: var(--color-success-tint); color: var(--color-success); }
+.danger { background: var(--color-danger-tint); color: var(--color-danger); }
+.info { background: var(--color-info-tint); color: var(--color-info); }

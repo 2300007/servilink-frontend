@@ -1,0 +1,342 @@
+/* R1–R5 Register (desktop) / M08–M16 Sign-up (mobile) */
+.page {
+  min-height: 100vh;
+}
+
+.main {
+  padding-block: var(--space-8) var(--space-9);
+  padding-inline: var(--space-5);
+  scroll-margin-top: var(--topnav-height);
+}
+
+.card {
+  width: min(720px, 100%);
+  margin-inline: auto;
+  padding: 40px;
+  border: var(--glass-inner-border);
+  border-radius: var(--radius-modal);
+  background: var(--glass-bg);
+  box-shadow: var(--shadow-e2);
+}
+
+.head {
+  margin-block: var(--space-6);
+}
+
+.title {
+  font-size: var(--fs-page-title);
+  line-height: var(--lh-page-title);
+  color: var(--color-primary);
+}
+
+.subtitle {
+  margin-block-start: var(--space-2);
+  color: var(--color-muted);
+}
+
+.alert {
+  margin-block-end: var(--space-5);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.sectionTitle {
+  margin-block-end: var(--space-4);
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-card-title);
+  color: var(--color-primary);
+}
+
+.certs {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.error {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-caption);
+  color: var(--color-danger);
+}
+
+.req {
+  color: var(--color-danger);
+}
+
+.inlineLink {
+  color: var(--color-teal-500);
+  text-decoration: underline;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Role cards (R1 desktop: orange selection) ---------- */
+.roleFieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.roleCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--easing-out), background var(--duration-fast) var(--easing-out);
+}
+
+.roleCard:hover {
+  border-color: var(--color-teal-500);
+}
+
+.roleCard:has(.roleInput:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+
+.roleInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.roleIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-input);
+  background: var(--color-teal-50);
+  color: var(--color-primary);
+}
+
+.roleBody {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.roleTitle {
+  font-size: var(--fs-card-title);
+  font-weight: var(--fw-bold);
+  color: var(--color-ink);
+}
+
+.roleText {
+  color: var(--color-muted);
+}
+
+.radio {
+  position: absolute;
+  inset-block-start: var(--space-5);
+  inset-inline-end: var(--space-5);
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--color-muted-2);
+  border-radius: 50%;
+}
+
+.roleChecked {
+  border-color: var(--color-orange-500);
+  background: var(--color-progress-tint);
+}
+
+.roleChecked:hover {
+  border-color: var(--color-orange-500);
+}
+
+.roleChecked .roleIcon {
+  background: var(--gradient-cta);
+  color: var(--color-white);
+}
+
+.roleChecked .radio {
+  border: 6px solid var(--color-orange-500);
+  background: var(--color-white);
+}
+
+.roleInvalid {
+  border-color: var(--color-danger);
+}
+
+.loginHint {
+  display: none;
+  margin-block-start: var(--space-5);
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.loginHint a {
+  font-weight: var(--fw-semibold);
+  color: var(--color-teal-500);
+}
+
+/* ---------- Actions ---------- */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block-start: var(--space-7);
+}
+
+.nextBtn {
+  margin-inline-start: auto;
+  min-width: 160px;
+}
+
+.prevBtn {
+  min-width: 120px;
+}
+
+.mobileBar {
+  display: none;
+}
+
+/* ---------- Mobile (< 768): M08–M16 ---------- */
+@media (max-width: 767px) {
+  .page {
+    --field-height: 48px;
+    background: var(--color-white);
+  }
+
+  .mobileBar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: 56px;
+    padding-inline: var(--space-2) var(--space-4);
+    background: var(--color-white);
+    border-block-end: 1px solid var(--color-line);
+  }
+
+  .backBtn {
+    display: inline-grid;
+    place-items: center;
+    width: var(--min-touch);
+    height: var(--min-touch);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-primary);
+    cursor: pointer;
+  }
+
+  .mobileTitle {
+    font-size: var(--fs-card-title);
+    color: var(--color-primary);
+  }
+
+  .main {
+    padding: var(--space-5) var(--space-4) calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .card {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .head {
+    margin-block: var(--space-5);
+  }
+
+  .title {
+    font-size: var(--fs-section);
+    line-height: var(--lh-section);
+  }
+
+  .grid,
+  .roles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  /* M08: stacked rows, teal selection */
+  .roleCard {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-4);
+    padding-inline-end: 52px;
+  }
+
+  .radio {
+    inset-block-start: 50%;
+    inset-inline-end: var(--space-4);
+    transform: translateY(-50%);
+  }
+
+  .roleChecked {
+    border-color: var(--color-teal-500);
+    background: var(--color-teal-50);
+  }
+
+  .roleChecked:hover {
+    border-color: var(--color-teal-500);
+  }
+
+  .roleChecked .roleIcon {
+    background: var(--gradient-primary);
+  }
+
+  .roleChecked .radio {
+    border-color: var(--color-teal-500);
+  }
+
+  .loginHint {
+    display: block;
+  }
+
+  .actions {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 20;
+    margin: 0;
+    padding: var(--space-4) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+    border-radius: var(--radius-modal) var(--radius-modal) 0 0;
+    background: var(--color-white);
+    box-shadow: 0 -8px 24px rgba(10, 53, 64, 0.1);
+  }
+
+  .prevBtn {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .nextBtn {
+    flex: 1.8;
+    min-width: 0;
+    margin: 0;
+  }
+}

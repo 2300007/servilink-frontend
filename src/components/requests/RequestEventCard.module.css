@@ -1,0 +1,150 @@
+.card {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  width: min(640px, 100%);
+  margin-inline: auto;
+  padding: var(--space-7) var(--space-6);
+  border: var(--glass-inner-border);
+  border-radius: var(--radius-modal);
+  background: var(--glass-bg);
+  box-shadow: var(--shadow-e2);
+  text-align: center;
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--color-success-tint);
+  color: var(--color-primary);
+}
+
+.title {
+  font-size: var(--fs-page-title);
+  color: var(--color-ink);
+}
+
+.badges,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.text {
+  color: var(--color-muted);
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.6);
+  text-align: start;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+}
+
+.sub {
+  font-size: var(--fs-caption);
+  color: var(--color-muted);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.step::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 13px;
+  inset-inline-end: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--color-line);
+}
+
+.step:first-child::before {
+  display: none;
+}
+
+.done::before,
+.current::before {
+  background: var(--color-success);
+}
+
+.dot {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-white);
+}
+
+.done .dot {
+  border-color: var(--color-success);
+  background: var(--color-success);
+}
+
+.done .dot::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.current {
+  color: var(--color-primary);
+  font-weight: var(--fw-bold);
+}
+
+.current .dot {
+  border: 7px solid var(--color-orange-500);
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: var(--space-6) var(--space-4);
+    border-radius: var(--radius-card);
+  }
+
+  .title {
+    font-size: var(--fs-section);
+  }
+
+  .actions > * {
+    width: 100%;
+  }
+}

@@ -1,0 +1,20 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  padding-block: 0 var(--space-9); /* top spacing comes from <Page> so full-bleed pages sit flush */
+}
+
+@media (max-width: 767px) {
+  .main {
+    padding-block: 0 calc(112px + env(safe-area-inset-bottom));
+  }
+
+  .footer {
+    display: none;
+  }
+}
