@@ -11,7 +11,7 @@ export default function App() {
       <AuthProvider>
         <ToastProvider>
           <ChromeProvider>
-            <BrowserRouter>
+            <BrowserRouter basename={import.meta.env.BASE_URL}>
               <AppRoutes />
             </BrowserRouter>
           </ChromeProvider>
