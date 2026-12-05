@@ -5,6 +5,7 @@ import CategoriesSection from './sections/CategoriesSection.jsx';
 import HowItWorksSection from './sections/HowItWorksSection.jsx';
 import ProvidersSection from './sections/ProvidersSection.jsx';
 import CtaSection from './sections/CtaSection.jsx';
+import { CommunityHighlights, CompaniesSection, RewardsPromo, RoadsideBanner } from './sections/ExpansionSections.jsx';
 
 // 01 Landing - Desktop / M01 Landing - Mobile
 export default function LandingPage() {
@@ -22,6 +23,10 @@ export default function LandingPage() {
       <CategoriesSection />
       <HowItWorksSection />
       <ProvidersSection />
+      <CompaniesSection />
+      <RoadsideBanner />
+      <RewardsPromo />
+      <CommunityHighlights />
       <CtaSection />
     </>
   );

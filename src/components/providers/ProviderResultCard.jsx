@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Briefcase, MapPin, MessageCircle, Star } from 'lucide-react';
+import { Briefcase, Building2, MapPin, MessageCircle, Star } from 'lucide-react';
+import Badge from '../common/Badge.jsx';
 import Avatar from '../common/Avatar.jsx';
 import Button from '../common/Button.jsx';
 import VerifiedBadge from '../common/VerifiedBadge.jsx';
@@ -19,6 +20,11 @@ export default function ProviderResultCard({ provider: p, onMessage, onRequest, 
         <h3 className={styles.name}>
           <Link to={toProvider(p.id)}>{p.name}</Link>
           {p.verified && <VerifiedBadge size={20} />}
+          {p.kind === 'company' && (
+            <Badge tone="teal" icon={Building2}>
+              شركة
+            </Badge>
+          )}
         </h3>
         <p className={styles.meta}>
           <span>
@@ -55,9 +61,15 @@ export default function ProviderResultCard({ provider: p, onMessage, onRequest, 
 
       <div className={styles.actions}>
         {canAct && (
-          <Button variant="cta" className={styles.requestBtn} onClick={() => onRequest(p.id)}>
-            اطلب الخدمة
-          </Button>
+          p.kind === 'company' ? (
+            <Button variant="cta" className={styles.requestBtn} to={`${toProvider(p.id)}?quote=1`}>
+              اطلب عرض سعر
+            </Button>
+          ) : (
+            <Button variant="cta" className={styles.requestBtn} onClick={() => onRequest(p.id)}>
+              اطلب الخدمة
+            </Button>
+          )
         )}
         <Button to={toProvider(p.id)} variant="primary" className={styles.profileBtn}>
           عرض الملف

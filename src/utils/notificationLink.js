@@ -1,4 +1,4 @@
-import { toAdminReview, toMessages, toRequest, PATHS } from '../routes/paths.js';
+import { toAdminReview, toCommunityPost, toMessages, toRequest, toRoadsideTrack, PATHS } from '../routes/paths.js';
 
 // Where a notification leads, per role.
 export function notificationLink(n, role) {
@@ -10,5 +10,9 @@ export function notificationLink(n, role) {
   if (kind === 'chat') return toMessages(role, id);
   if (kind === 'verification') return toAdminReview(id);
   if (kind === 'report') return PATHS.adminReports;
+  if (kind === 'points') return PATHS.pointsHistory;
+  if (kind === 'reward') return PATHS.coupons;
+  if (kind === 'community') return toCommunityPost(id);
+  if (kind === 'roadside') return toRoadsideTrack(id);
   return null;
 }

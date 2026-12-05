@@ -8,6 +8,8 @@ export const NAV = {
     { label: 'ابحث عن خدمة', to: PATHS.findServices },
     { label: 'طلباتي', to: PATHS.myRequests },
     { label: 'الرسائل', to: PATHS.customerMessages },
+    { label: 'المكافآت', to: PATHS.rewards },
+    { label: 'المجتمع', to: PATHS.community },
     { label: 'المساعد الذكي', to: PATHS.aiAssistant, icon: Sparkles },
     { label: 'السجل', to: PATHS.customerHistory, icon: History },
   ],

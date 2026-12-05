@@ -120,6 +120,10 @@ export const conversations = [
 
 // role: customer | provider | admin. type drives the icon.
 export const notifications = [
+  { id: 'n11', role: 'customer', userId: 'c1', type: 'points', title: 'كسبت 150 نقطة على «تغيير خلاط»', body: 'المكافآت', at: iso(0, 12), read: false, link: { kind: 'points' } },
+  { id: 'n12', role: 'customer', userId: 'c1', type: 'community', title: 'هبة ي. ردّت على منشورك في مجتمع مدينة نصر', body: 'المجتمع', at: iso(0, 10), read: false, link: { kind: 'community', id: 'ps1' } },
+  { id: 'n13', role: 'customer', userId: 'c1', type: 'roadside', title: 'ونش الدلتا في الطريق إليك (يوصل خلال 15–25 دقيقة تقديريًا)', body: 'المساعدة على الطريق', at: iso(0, 9), read: false, link: { kind: 'roadside', id: 'rs1' } },
+  { id: 'n14', role: 'customer', userId: 'c1', type: 'reward', title: 'تم استبدال «خصم 15% سباكة»، الكود جاهز', body: 'المكافآت', at: iso(6), read: true, link: { kind: 'reward' } },
   { id: 'n1', role: 'customer', userId: 'c1', type: 'accepted', title: 'قبل مقدم الخدمة طلبك «تركيب نجفة»', body: 'تم قبول الطلب', at: iso(0, 11), read: false, link: { kind: 'request', id: 'r2' } },
   { id: 'n2', role: 'customer', userId: 'c1', type: 'confirm', title: 'أنهى مقدم الخدمة «تركيب سخان»؟ أكّد الإتمام وقيّم الخدمة', body: 'بانتظار تأكيدك', at: iso(0, 8), read: false, link: { kind: 'request', id: 'r3' } },
   { id: 'n3', role: 'customer', userId: 'c1', type: 'message', title: 'رسالة جديدة من محمد عبد الله', body: 'الرسائل', at: iso(0, 10), read: true, link: { kind: 'chat', id: 'cv1' } },

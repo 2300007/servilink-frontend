@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Briefcase, Search, User } from 'lucide-react';
+import { ArrowLeft, Briefcase, Building2, Search, User, Wrench } from 'lucide-react';
 import PublicHeader from '../../components/navigation/PublicHeader.jsx';
 import Alert from '../../components/common/Alert.jsx';
 import Button from '../../components/common/Button.jsx';
@@ -53,6 +53,18 @@ const STEPS = {
     subtitle: 'اختر كلمة مرور قوية لتسجيل الدخول لاحقًا.',
     fields: ['password', 'confirmPassword'],
   },
+  kind: {
+    label: 'التصنيف',
+    title: 'هل تعمل كفرد أم كشركة؟',
+    subtitle: 'الفني المستقل يكمل بالبيانات الشخصية، والشركة تكمل ببيانات الشركة.',
+    fields: ['providerKind'],
+  },
+  company: {
+    label: 'بيانات الشركة',
+    title: 'عرّفنا بشركتك',
+    subtitle: 'الشركة بتظهر للعملاء بعلامة «شركة» وبتستقبل طلبات عروض أسعار.',
+    fields: ['companyName', 'phone', 'email', 'commercialReg', 'teamSize', 'location'],
+  },
   service: {
     label: 'بيانات الخدمة',
     title: 'ما الخدمة التي تقدّمها؟',
@@ -69,8 +81,14 @@ const STEPS = {
 
 const FLOWS = {
   customer: ['role', 'personal', 'password'],
-  provider: ['role', 'personal', 'password', 'service', 'verify'],
+  provider: ['role', 'kind', 'personal', 'password', 'service', 'verify'],
+  company: ['role', 'kind', 'company', 'password', 'service', 'verify'],
 };
+
+const KIND_OPTIONS = [
+  { value: 'individual', title: 'فرد', text: 'فني مستقل بيقدّم الخدمة بنفسه.', icon: Wrench },
+  { value: 'company', title: 'شركة', text: 'شركة عندها فريق وسجل تجاري، وبتقدّم عروض أسعار مكتوبة.', icon: Building2 },
+];
 
 const ROLE_OPTIONS = [
   {
@@ -121,6 +139,13 @@ const RULES = {
     return Number.isInteger(n) && n >= 0 && n <= 60 ? '' : MESSAGES.number;
   },
   bio: (v) => (v.length > BIO_MAX ? MESSAGES.maxLength(BIO_MAX) : ''),
+  providerKind: (v) => (!v ? MESSAGES.required : ''),
+  companyName: (v) => (required(v) ? MESSAGES.required : v.trim().length > 80 ? MESSAGES.maxLength(80) : ''),
+  teamSize: (v) => {
+    if (required(v)) return MESSAGES.required;
+    const n = Number(normalizeDigits(String(v).trim()));
+    return Number.isInteger(n) && n >= 1 && n <= 5000 ? '' : MESSAGES.number;
+  },
   idFront: (v) => (!v ? MESSAGES.required : ''),
   idBack: (v) => (!v ? MESSAGES.required : ''),
   terms: (v) => (!v ? MESSAGES.terms : ''),
@@ -128,6 +153,10 @@ const RULES = {
 
 const INITIAL = {
   role: '',
+  providerKind: '',
+  companyName: '',
+  commercialReg: '',
+  teamSize: '',
   fullName: '',
   phone: '',
   email: '',
@@ -165,7 +194,7 @@ export default function RegisterPage() {
   const [locationOptions, setLocationOptions] = useState([]);
   const [categoryOptions, setCategoryOptions] = useState([]);
 
-  const flow = FLOWS[values.role || 'customer'];
+  const flow = FLOWS[values.role === 'provider' && values.providerKind === 'company' ? 'company' : values.role || 'customer'];
   const stepKey = flow[stepIndex];
   const step = STEPS[stepKey];
   const isLast = stepIndex === flow.length - 1;
@@ -201,6 +230,7 @@ export default function RegisterPage() {
     }
 
     const { confirmPassword, terms, ...data } = values;
+    if (values.role === 'provider' && values.providerKind === 'company') data.fullName = values.companyName;
     const payload =
       values.role === 'provider'
         ? data
@@ -304,6 +334,67 @@ export default function RegisterPage() {
               عندك حساب؟ <Link to={PATHS.login}>سجّل الدخول</Link>
             </p>
           </fieldset>
+        );
+
+      case 'kind':
+        return (
+          <fieldset className={cx(styles.full, styles.roleFieldset)}>
+            <legend className={styles.srOnly}>فرد أم شركة</legend>
+            <div className={styles.roles}>
+              {KIND_OPTIONS.map((opt, i) => {
+                const Icon = opt.icon;
+                const checked = values.providerKind === opt.value;
+                return (
+                  <label key={opt.value} className={cx(styles.roleCard, checked && styles.roleChecked, errors.providerKind && styles.roleInvalid)}>
+                    <input
+                      ref={i === 0 ? registerRef('providerKind') : undefined}
+                      type="radio"
+                      name="providerKind"
+                      value={opt.value}
+                      checked={checked}
+                      onChange={() => setValue('providerKind', opt.value)}
+                      className={styles.roleInput}
+                    />
+                    <span className={styles.roleIcon} aria-hidden="true">
+                      <Icon size={24} />
+                    </span>
+                    <span className={styles.roleBody}>
+                      <span className={styles.roleTitle}>{opt.title}</span>
+                      <span className={styles.roleText}>{opt.text}</span>
+                    </span>
+                    <span className={styles.radio} aria-hidden="true" />
+                  </label>
+                );
+              })}
+            </div>
+            {errors.providerKind && (
+              <p className={styles.error} role="alert">
+                {errors.providerKind}
+              </p>
+            )}
+          </fieldset>
+        );
+
+      case 'company':
+        return (
+          <>
+            <TextField label="اسم الشركة" required placeholder="الاسم كما سيظهر للعملاء" autoComplete="organization" {...bind('companyName')} />
+            <TextField
+              label="رقم هاتف الشركة"
+              required
+              type="tel"
+              inputMode="tel"
+              dir="ltr"
+              placeholder="01X XXXX XXXX"
+              hint="سنستخدمه لتسجيل الدخول والتواصل"
+              autoComplete="tel"
+              {...bind('phone')}
+            />
+            <TextField label="البريد الإلكتروني (اختياري)" type="email" dir="ltr" placeholder="info@company.com" autoComplete="email" {...bind('email')} />
+            <TextField label="رقم السجل التجاري" placeholder="مثال: 123456" hint="هل هو إلزامي لكل الشركات؟ قرار مفتوح" inputMode="numeric" {...bind('commercialReg')} />
+            <TextField label="عدد أفراد الفريق" required inputMode="numeric" placeholder="مثال: 12" {...bind('teamSize')} />
+            <Select label="المقر الرئيسي" required placeholder="اختر المحافظة / المنطقة" options={locationOptions} {...bind('location')} />
+          </>
         );
 
       case 'personal':

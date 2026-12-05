@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { CalendarCheck, CircleCheck, ClipboardList, Clock, Search } from 'lucide-react';
+import { Award, CalendarCheck, CircleCheck, ClipboardList, Clock, Gift, Search } from 'lucide-react';
+import { getRewardsHome } from '../../services/expansionService.js';
+import x from '../Expansion.module.css';
 import Page from '../../components/common/Page.jsx';
 import Card, { CardLink } from '../../components/common/Card.jsx';
 import Button from '../../components/common/Button.jsx';
@@ -44,6 +46,7 @@ export default function CustomerDashboardPage() {
         <StatCard label="مواعيد مؤكدة قادمة" value={isNew ? null : stats.data?.upcoming} icon={CalendarCheck} hint={HINT} />
         <StatCard label="خدمات مكتملة" value={isNew ? null : stats.data?.completed} icon={CircleCheck} hint={HINT} />
       </div>
+      <PointsCard />
 
       {active.error ? (
         <ErrorState onRetry={() => setRetry((n) => n + 1)} />
@@ -71,5 +74,34 @@ export default function CustomerDashboardPage() {
         </section>
       )}
     </Page>
+  );
+}
+
+// 06: rewards points card under the stats → 30 Rewards.
+function PointsCard() {
+  const { data } = useAsync(() => getRewardsHome(), []);
+  if (!data) return null;
+  return (
+    <Card>
+      <div className={x.between}>
+        <div className={x.row}>
+          <span className={x.tileIcon}>
+            <Gift size={22} aria-hidden="true" />
+          </span>
+          <div>
+            <strong>
+              رصيدك <span className="num">{data.wallet.balance.toLocaleString('ar-EG')}</span> نقطة
+            </strong>
+            <div className={x.muted}>
+              <Award size={14} aria-hidden="true" /> المستوى {data.level.name}
+              {data.next && <> · باقي <span className="num">{data.toNext.toLocaleString('ar-EG')}</span> نقطة للمستوى {data.next.name}</>}
+            </div>
+          </div>
+        </div>
+        <Button variant="secondary" to={PATHS.rewards}>
+          استبدل نقاطك
+        </Button>
+      </div>
+    </Card>
   );
 }

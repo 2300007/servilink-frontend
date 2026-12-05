@@ -49,6 +49,21 @@ src/
 ## RTL / LTR
 `LocaleProvider` sets `<html lang dir>` (default `ar` / `rtl`) and saves the choice in `localStorage`. Use `useLocale()` to read or toggle it. Use logical CSS properties (`margin-inline-start`, `padding-inline`, `inset-inline-end`) and add `icon-directional` to arrows/chevrons so they mirror in RTL.
 
+## Expansion modules (desktop, Dec 2026)
+Built from `../02 - Developer Handoff/ServiLink_Expansion_Desktop_Handoff.md`. Data comes from `services/expansionService.js` (mocks in `services/mock/expansion.js`).
+
+| Module | Routes |
+|---|---|
+| Rewards (30–35) | `/customer/rewards`, `/customer/rewards/r/:rewardId` (+ confirm modal → success), `/customer/rewards/history`, `/customer/rewards/coupons`, `/customer/rewards/levels` |
+| Roadside (40–47) | `/roadside` (steps 40 → 45), `/roadside/:id/track`, `/roadside/:id` |
+| Community (50–56) | `/community`, `/community/discover`, `/community/joined`, `/community/c/:id`, `/community/new`, `/community/posts/:postId` (+ `/edit`), `/community/members/:memberId` |
+| Companies | Register: provider → «فرد / شركة» step. Company profile with «اطلب عرض سعر» modal (`/providers/p7?quote=1`). Company dashboard and editor appear when the provider is a company. |
+| Admin (A7–A17) | `/admin/rewards/:tab` (overview, rules, transactions, disputes, coupons, partners, levels, redemptions), `/admin/communities`, `/admin/moderation`, `/admin/categories`, `/admin/roadside`, and a «الشركات» tab on `/admin/users` |
+
+- **Designed states:** add `?demo=` to see them. Use `empty` or `error` on `/customer/rewards` and `/community`. Use `denied`, `none` or `error` on `/roadside`.
+- **Company demo account:** sign in as a provider with an email that starts with `company`.
+- **Landing page:** four new sections. **Customer dashboard:** a points card. **Notifications:** four new types.
+
 ## Open items (from the handoff)
 - Component states, validation, motion, responsive breakpoints: **draft**, pending designer approval.
 - No tablet (768–1023) frames.

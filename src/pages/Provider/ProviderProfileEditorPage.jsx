@@ -22,6 +22,7 @@ import { formatNumber } from '../../utils/format.js';
 import { MESSAGES, isEmail, isPhoneEG } from '../../utils/validation.js';
 import { VERIFICATION } from '../../utils/verificationStatus.js';
 import styles from './ProfileEditor.module.css';
+import { CompanyEditorCard } from '../../components/providers/CompanyPanels.jsx';
 
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_IMAGE = 10 * 1024 * 1024;
@@ -51,7 +52,7 @@ export default function ProviderProfileEditorPage() {
 
   return (
     <Page
-      title="ملفي وخدماتي"
+      title={profile.data?.kind === 'company' ? 'ملف الشركة' : 'ملفي وخدماتي'}
       subtitle="هذه البيانات تظهر للعملاء في ملفك العام ونتائج البحث."
       actions={
         <Button to={PATHS.providerProfilePreview} variant="secondary">
@@ -65,12 +66,15 @@ export default function ProviderProfileEditorPage() {
       ) : profile.loading ? (
         <SkeletonCards count={3} lines={4} />
       ) : (
+        <>
+        {profile.data.kind === 'company' && <CompanyEditorCard profile={profile.data} />}
         <Editor
           key={retry}
           profile={profile.data}
           areaOptions={locations.data ?? []}
           categoryOptions={(categories.data ?? []).map((c) => ({ value: c.id, label: c.name }))}
         />
+        </>
       )}
     </Page>
   );

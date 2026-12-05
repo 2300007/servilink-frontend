@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Bell, ClipboardList, LayoutGrid, LogOut, Menu, Search, ShieldCheck, TriangleAlert, User, X } from 'lucide-react';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { BarChart3, Bell, Building2, Car, ClipboardList, Flag, Gift, Handshake, LayoutGrid, LogOut, Menu, Search, ShieldCheck, Tags, User, Users, X } from 'lucide-react';
 import Avatar from '../components/common/Avatar.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { getAdminCounts } from '../services/adminService.js';
@@ -18,10 +18,26 @@ import styles from './AdminLayout.module.css';
 const NAV = [
   { to: PATHS.adminDashboard, label: 'لوحة التحكم', icon: LayoutGrid, end: true },
   { to: PATHS.adminVerifications, label: 'طلبات التوثيق', icon: ShieldCheck, count: 'verifications' },
-  { to: PATHS.adminUsers, label: 'المستخدمون', icon: User },
+  { to: PATHS.adminUsers, label: 'المستخدمون', icon: User, end: true, type: false },
+  { to: `${PATHS.adminUsers}?type=provider`, label: 'مقدمو الخدمة والشركات', icon: Building2, type: true },
   { to: PATHS.adminRequests, label: 'الطلبات', icon: ClipboardList },
-  { to: PATHS.adminReports, label: 'البلاغات', icon: TriangleAlert, count: 'reports', tone: 'danger' },
+  { to: PATHS.adminRoadside, label: 'المساعدة على الطريق', icon: Car },
+  { to: '/admin/rewards', label: 'المكافآت والنقاط', icon: Gift, match: '/admin/rewards' },
+  { to: '/admin/rewards/partners', label: 'الشركاء', icon: Handshake },
+  { to: PATHS.adminCommunities, label: 'المجتمعات', icon: Users },
+  { to: PATHS.adminModeration, label: 'البلاغات والإشراف', icon: Flag },
+  { to: PATHS.adminCategories, label: 'التصنيفات', icon: Tags },
+  { to: PATHS.adminReports, label: 'التقارير', icon: BarChart3, count: 'reports', tone: 'danger' },
 ];
+
+// Active state: the users entry splits on ?type= (providers/companies vs everyone); rewards matches its sub-tabs except partners.
+const isActiveItem = (item, { pathname, search }) => {
+  const type = new URLSearchParams(search).get('type');
+  const [path] = item.to.split('?');
+  if (item.type !== undefined) return pathname === path && (item.type ? ['provider', 'company'].includes(type) : !['provider', 'company'].includes(type));
+  if (item.match) return pathname.startsWith(item.match) && pathname !== '/admin/rewards/partners';
+  return item.end ? pathname === path : pathname === path || pathname.startsWith(`${path}/`);
+};
 
 export default function AdminLayout() {
   const { user, logout } = useAuth();
@@ -68,15 +84,19 @@ export default function AdminLayout() {
 
         <p className={styles.navLabel}>القائمة</p>
         <nav className={styles.nav}>
-          {NAV.map(({ to, label, icon: Icon, end, count, tone }) => (
-            <NavLink key={to} to={to} end={end} className={({ isActive }) => cx(styles.navItem, isActive && styles.navActive)}>
+          {NAV.map((item) => {
+            const { to, label, icon: Icon, count, tone } = item;
+            const active = isActiveItem(item, location);
+            return (
+            <Link key={to} to={to} aria-current={active ? 'page' : undefined} className={cx(styles.navItem, active && styles.navActive)}>
               <Icon size={20} aria-hidden="true" />
               <span>{label}</span>
               {count && counts[count] > 0 && (
                 <span className={cx(styles.navCount, tone === 'danger' && styles.navCountDanger, 'num')}>{formatNumber(counts[count])}</span>
               )}
-            </NavLink>
-          ))}
+            </Link>
+            );
+          })}
         </nav>
 
         <div className={styles.footer}>

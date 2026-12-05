@@ -18,7 +18,7 @@ import { ROLE, SUSPEND_REASONS, USER_STATUS } from './adminMeta.js';
 import a from './Admin.module.css';
 
 // A4 المستخدمون: tabs (?type=), search (?q=), detail drawer (?id=), suspend / reactivate.
-const TYPES = ['all', 'customer', 'provider', 'suspended'];
+const TYPES = ['all', 'customer', 'provider', 'company', 'suspended'];
 
 export default function AdminUsersPage() {
   const [params, setParams] = useSearchParams();
@@ -52,6 +52,7 @@ export default function AdminUsersPage() {
           { value: 'all', label: 'الكل', count: data?.counts.all },
           { value: 'customer', label: 'العملاء' },
           { value: 'provider', label: 'مقدمو الخدمة' },
+          { value: 'company', label: 'الشركات' },
           { value: 'suspended', label: 'موقوفون' },
         ]}
       />

@@ -1,5 +1,6 @@
-import { ClipboardList, Globe, Image, Mail, MapPin, MessageCircle, Phone, Star, Wrench } from 'lucide-react';
+import { Building2, ClipboardList, Globe, Users, Image, Mail, MapPin, MessageCircle, Phone, Star, Wrench } from 'lucide-react';
 import Avatar from '../common/Avatar.jsx';
+import Badge from '../common/Badge.jsx';
 import Button from '../common/Button.jsx';
 import Card from '../common/Card.jsx';
 import EmptyState from '../common/EmptyState.jsx';
@@ -10,6 +11,7 @@ import styles from './ProviderProfileView.module.css';
 
 /*
  * Provider profile body: 05 Provider Profile — Public / M22, reused by 19 Provider Profile — Preview.
+ * Companies (05c): `kind: 'company'` adds the «شركة» badge, team, projects and «اطلب عرض سعر».
  * `actions` = { onRequest, onMessage, disabled? } or null (provider viewing). 19 Preview passes disabled: true.
  */
 export default function ProviderProfileView({ provider: p, actions }) {
@@ -21,6 +23,11 @@ export default function ProviderProfileView({ provider: p, actions }) {
           <h1 className={styles.name}>
             {p.name}
             {p.verified && <VerifiedBadge size={24} />}
+            {p.kind === 'company' && (
+              <Badge tone="teal" icon={Building2}>
+                شركة
+              </Badge>
+            )}
           </h1>
           <p className={styles.meta}>
             <span>
@@ -58,11 +65,11 @@ export default function ProviderProfileView({ provider: p, actions }) {
           <div className={styles.actions}>
             <Button variant="cta" size="lg" onClick={actions.onRequest} disabled={actions.disabled} className={styles.requestBtn}>
               <ClipboardList size={20} aria-hidden="true" />
-              اطلب الخدمة
+              {p.kind === 'company' ? 'اطلب عرض سعر' : 'اطلب الخدمة'}
             </Button>
             <Button variant="secondary" size="lg" onClick={actions.onMessage} disabled={actions.disabled}>
               <MessageCircle size={20} aria-hidden="true" />
-              راسل
+              {p.kind === 'company' ? 'راسل الشركة' : 'راسل'}
             </Button>
           </div>
         )}
@@ -73,6 +80,40 @@ export default function ProviderProfileView({ provider: p, actions }) {
           <Card title="نبذة">
             <p className={styles.bio}>{p.bio || 'لم يضف مقدم الخدمة نبذة بعد.'}</p>
           </Card>
+          {p.kind === 'company' && (
+            <>
+              <Card title="بيانات الشركة">
+                <ul className={styles.contact}>
+                  <ContactRow icon={Building2} label="السجل التجاري" value={<span className="num">{p.commercialReg}</span>} />
+                  <ContactRow icon={Users} label="حجم الفريق" value={<span className="num">{formatNumber(p.teamSize)} فرد</span>} />
+                  <ContactRow icon={MapPin} label="مناطق التغطية" value={p.workAreasNames?.join('، ') ?? p.area} />
+                </ul>
+              </Card>
+              {p.projects?.length > 0 && (
+                <Card title="مشروعات سابقة">
+                  <ul className={styles.contact}>
+                    {p.projects.map((pr) => (
+                      <ContactRow key={pr.title} icon={ClipboardList} label={<span className="num">{pr.year}</span>} value={pr.title} />
+                    ))}
+                  </ul>
+                </Card>
+              )}
+              {p.team?.length > 0 && (
+                <Card title="فريق العمل">
+                  <ul className={styles.contact}>
+                    {p.team.map((m) => (
+                      <li key={m.name} style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+                        <Avatar name={m.name} size={36} />
+                        <span>
+                          <strong>{m.name}</strong> · <span className={styles.muted}>{m.role}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              )}
+            </>
+          )}
 
           <Card title="الخدمات">
             <ul className={styles.services}>

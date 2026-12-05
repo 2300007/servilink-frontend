@@ -6,8 +6,13 @@ import { providers } from './mock/providers.js';
 
 // Mock sign-in always lands on the demo accounts so every screen has data.
 function mockUser(role, identifier) {
-  const rec = role === 'provider' ? providers.find((p) => p.id === CURRENT.providerId) : customers.find((c) => c.id === CURRENT.customerId);
-  return { id: rec.id, name: rec.name, role, identifier };
+  // Demo: a provider identifier that starts with «company» signs in as the company account (08c / 09c).
+  const companyDemo = role === 'provider' && /^company/i.test(identifier);
+  const rec =
+    role === 'provider'
+      ? providers.find((p) => p.id === (companyDemo ? 'p7' : CURRENT.providerId))
+      : customers.find((c) => c.id === CURRENT.customerId);
+  return { id: rec.id, name: rec.name, role, identifier, kind: rec.kind ?? 'individual' };
 }
 
 // Endpoint paths are placeholders: there is no API contract yet.

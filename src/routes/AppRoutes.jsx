@@ -35,6 +35,21 @@ import AdminVerificationReviewPage from '../pages/Admin/AdminVerificationReviewP
 import AdminUsersPage from '../pages/Admin/AdminUsersPage.jsx';
 import AdminRequestsPage from '../pages/Admin/AdminRequestsPage.jsx';
 import AdminReportsPage from '../pages/Admin/AdminReportsPage.jsx';
+import RewardsDashboardPage from '../pages/Rewards/RewardsDashboardPage.jsx';
+import RewardDetailsPage from '../pages/Rewards/RewardDetailsPage.jsx';
+import PointsHistoryPage from '../pages/Rewards/PointsHistoryPage.jsx';
+import CouponsPage from '../pages/Rewards/CouponsPage.jsx';
+import LevelsPage from '../pages/Rewards/LevelsPage.jsx';
+import RoadsideFlowPage from '../pages/Roadside/RoadsideFlowPage.jsx';
+import RoadsideTrackPage from '../pages/Roadside/RoadsideTrackPage.jsx';
+import RoadsideRequestPage from '../pages/Roadside/RoadsideRequestPage.jsx';
+import CommunityFeedPage from '../pages/Community/CommunityFeedPage.jsx';
+import CommunitiesPage from '../pages/Community/CommunitiesPage.jsx';
+import CommunityDetailsPage from '../pages/Community/CommunityDetailsPage.jsx';
+import PostEditorPage from '../pages/Community/PostEditorPage.jsx';
+import PostDetailsPage from '../pages/Community/PostDetailsPage.jsx';
+import MemberProfilePage from '../pages/Community/MemberProfilePage.jsx';
+import { AdminCategoriesPage, AdminCommunitiesPage, AdminModerationPage, AdminRewardsPage, AdminRoadsidePage } from '../pages/Admin/AdminExpansionPages.jsx';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
 
 export default function AppRoutes() {
@@ -71,6 +86,22 @@ export default function AppRoutes() {
           <Route path={PATHS.customerNotifications} element={<NotificationsPage />} />
           <Route path={PATHS.customerProfile} element={<CustomerProfilePage />} />
           <Route path={PATHS.customerProfileEdit} element={<CustomerProfileEditPage />} />
+          <Route path={PATHS.rewards} element={<RewardsDashboardPage />} />
+          <Route path={PATHS.rewardDetails} element={<RewardDetailsPage />} />
+          <Route path={PATHS.pointsHistory} element={<PointsHistoryPage />} />
+          <Route path={PATHS.coupons} element={<CouponsPage />} />
+          <Route path={PATHS.levels} element={<LevelsPage />} />
+          <Route path={PATHS.roadside} element={<RoadsideFlowPage />} />
+          <Route path={PATHS.roadsideTrack} element={<RoadsideTrackPage />} />
+          <Route path={PATHS.roadsideRequest} element={<RoadsideRequestPage />} />
+          <Route path={PATHS.community} element={<CommunityFeedPage />} />
+          <Route path={PATHS.communityDiscover} element={<CommunitiesPage />} />
+          <Route path={PATHS.communityJoined} element={<CommunitiesPage joined />} />
+          <Route path={PATHS.communityDetails} element={<CommunityDetailsPage />} />
+          <Route path={PATHS.communityNew} element={<PostEditorPage />} />
+          <Route path={PATHS.communityEditPost} element={<PostEditorPage />} />
+          <Route path={PATHS.communityPost} element={<PostDetailsPage />} />
+          <Route path={PATHS.communityMember} element={<MemberProfilePage />} />
         </Route>
       </Route>
 
@@ -98,6 +129,11 @@ export default function AppRoutes() {
           <Route path={PATHS.adminUsers} element={<AdminUsersPage />} />
           <Route path={PATHS.adminRequests} element={<AdminRequestsPage />} />
           <Route path={PATHS.adminReports} element={<AdminReportsPage />} />
+          <Route path={PATHS.adminRewards} element={<AdminRewardsPage />} />
+          <Route path={PATHS.adminCommunities} element={<AdminCommunitiesPage />} />
+          <Route path={PATHS.adminModeration} element={<AdminModerationPage />} />
+          <Route path={PATHS.adminCategories} element={<AdminCategoriesPage />} />
+          <Route path={PATHS.adminRoadside} element={<AdminRoadsidePage />} />
         </Route>
       </Route>
 

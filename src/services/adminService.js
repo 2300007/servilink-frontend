@@ -162,6 +162,7 @@ function userRow(u) {
   return {
     id: u.id,
     role,
+    kind: u.kind ?? 'individual',
     name: u.name,
     contact: u.email || u.phone,
     phone: u.phone,
@@ -182,9 +183,10 @@ export function listUsers({ type = 'all', q = '' } = {}) {
     all: matches.length,
     customer: matches.filter((u) => u.role === 'customer').length,
     provider: matches.filter((u) => u.role === 'provider').length,
+    company: matches.filter((u) => u.kind === 'company').length,
     suspended: matches.filter((u) => u.status === 'suspended').length,
   };
-  const items = matches.filter((u) => (type === 'all' ? true : type === 'suspended' ? u.status === 'suspended' : u.role === type));
+  const items = matches.filter((u) => (type === 'all' ? true : type === 'suspended' ? u.status === 'suspended' : type === 'company' ? u.kind === 'company' : u.role === type));
   return mockResponse({ items, counts }, 350);
 }
 

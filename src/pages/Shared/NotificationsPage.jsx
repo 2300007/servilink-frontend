@@ -25,6 +25,10 @@ const ACTIONS = {
   rejected: 'عرض الطلب',
   cancelled: 'عرض الطلب',
   review: 'عرض التقييم',
+  points: 'رصيد النقاط',
+  reward: 'كوبوناتي',
+  community: 'عرض الرد',
+  roadside: 'تتبع الطلب',
 };
 
 export default function NotificationsPage() {

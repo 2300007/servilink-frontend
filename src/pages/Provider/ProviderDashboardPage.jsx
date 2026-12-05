@@ -19,6 +19,7 @@ import { PATHS, toRequest } from '../../routes/paths.js';
 import { formatDay, formatNumber, formatTime } from '../../utils/format.js';
 import ui from '../../components/common/ui.module.css';
 import styles from './ProviderDashboard.module.css';
+import { CompanyDashboardPanel } from '../../components/providers/CompanyPanels.jsx';
 
 const HINT = 'خلال آخر 30 يومًا';
 const STEP_WORDS = ['', 'خطوة', 'خطوتين', '3 خطوات', '4 خطوات', '5 خطوات'];
@@ -54,6 +55,7 @@ export default function ProviderDashboardPage() {
         </Button>
       }
     >
+      {profile.data?.kind === 'company' && <CompanyDashboardPanel profile={profile.data} />}
       {c && c.done < c.total && (
         <section className={styles.banner} aria-label="اكتمال الملف">
           <span className={styles.bannerIcon} aria-hidden="true">

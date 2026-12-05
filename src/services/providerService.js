@@ -37,6 +37,11 @@ function view(p) {
   return {
     id: p.id,
     name: p.name,
+    kind: p.kind ?? 'individual',
+    commercialReg: p.commercialReg ?? '',
+    teamSize: p.teamSize ?? 0,
+    projects: p.projects ?? [],
+    team: p.team ?? [],
     photo: p.photo ?? null,
     phone: p.phone,
     email: p.email ?? '',

@@ -42,4 +42,23 @@ export const providers = [
     gallery: [], verification: 'rejected', rejectReason: 'صورة البطاقة غير واضحة، الأركان مقطوعة.', submittedAt: iso(6),
     joinedAt: iso(7), status: 'active', documents: { idFront: doc('id-front.jpg'), idBack: doc('id-back.jpg'), certificates: [] },
   },
+  {
+    id: 'p7', kind: 'company', name: 'شركة النور للمقاولات', categoryId: 'painting', categoryName: 'مقاولات وتشطيبات', area: 'مدينة نصر', workAreas: ['nasr-city', 'new-cairo', 'heliopolis', 'maadi'],
+    phone: '01011112222', email: 'info@alnour.example.com', experience: 15, price: 'عرض سعر حسب المساحة', commercialReg: '458721', teamSize: 25,
+    bio: 'شركة تشطيبات متكاملة: محارة ودهانات وسباكة وكهرباء، بفريق ثابت وإشراف هندسي وعقد مكتوب.',
+    services: ['تشطيب شقق كامل', 'دهانات', 'محارة', 'تأسيس سباكة وكهرباء'], links: [{ label: 'فيسبوك', url: 'https://facebook.com' }],
+    gallery: [null, null, null, null], verification: 'verified', verifiedAt: iso(200), joinedAt: iso(400), status: 'active',
+    projects: [{ title: 'تشطيب شقة 150 م² — مدينة نصر', year: 2026 }, { title: 'تجديد فيلا — التجمع الخامس', year: 2025 }, { title: 'دهانات مبنى إداري — مصر الجديدة', year: 2025 }],
+    team: [{ name: 'م. أحمد النور', role: 'مدير المشروعات' }, { name: 'سامح علي', role: 'رئيس الفنيين' }, { name: 'رامي حسن', role: 'فني كهرباء' }],
+    documents: { idFront: doc('cr.pdf'), idBack: doc('tax-card.pdf'), certificates: [] },
+  },
+  {
+    id: 'p8', kind: 'company', name: 'كول تك للتكييف', categoryId: 'ac', categoryName: 'تكييف وتبريد', area: 'المعادي', workAreas: ['maadi', 'nasr-city', 'dokki'],
+    phone: '01033334444', email: 'hello@cooltech.example.com', experience: 9, price: 'من 250 جنيه', commercialReg: '390114', teamSize: 14,
+    bio: 'تركيب وصيانة كل أنواع التكييفات، مع ضمان سنة على التركيب وقطع غيار أصلية.',
+    services: ['تركيب تكييف', 'صيانة دورية', 'شحن فريون'], links: [], gallery: [null, null], verification: 'verified', verifiedAt: iso(120), joinedAt: iso(300), status: 'active',
+    projects: [{ title: 'تركيب 40 وحدة — مبنى إداري', year: 2026 }, { title: 'عقد صيانة سنوي — مدرسة', year: 2025 }],
+    team: [{ name: 'م. خالد سمير', role: 'مدير فني' }, { name: 'وليد محمود', role: 'فني تركيب' }],
+    documents: { idFront: doc('cr.pdf'), idBack: doc('tax-card.pdf'), certificates: [] },
+  },
 ];
